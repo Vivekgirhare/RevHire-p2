@@ -1,0 +1,81 @@
+<div class="register-container">
+  <div class="register-card card">
+    <h2>Register as Employer</h2>
+    
+    @if (errorMessage) {
+      <div class="alert alert-error">{{ errorMessage }}</div>
+    }
+    
+    <form (ngSubmit)="onSubmit()">
+      <h3 style="margin-bottom: 15px;">Personal Information</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" class="form-control" [(ngModel)]="formData.name" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" class="form-control" [(ngModel)]="formData.email" required />
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" name="password" class="form-control" [(ngModel)]="formData.password" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="phone">Phone *</label>
+          <input type="tel" id="phone" name="phone" class="form-control" [(ngModel)]="formData.phone" required />
+        </div>
+      </div>
+      
+      <h3 style="margin: 25px 0 15px;">Company Information</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="companyName">Company Name *</label>
+          <input type="text" id="companyName" name="companyName" class="form-control" [(ngModel)]="formData.companyName" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="industry">Industry *</label>
+          <input type="text" id="industry" name="industry" class="form-control" [(ngModel)]="formData.industry" required />
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="description">Company Description *</label>
+        <textarea id="description" name="description" class="form-control" [(ngModel)]="formData.description" rows="3" required></textarea>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" class="form-control" [(ngModel)]="formData.website" />
+        </div>
+        
+        <div class="form-group">
+          <label for="location">Location *</label>
+          <input type="text" id="location" name="location" class="form-control" [(ngModel)]="formData.location" required />
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="companySize">Company Size *</label>
+        <input type="number" id="companySize" name="companySize" class="form-control" [(ngModel)]="formData.companySize" required min="1" />
+      </div>
+      
+      <button type="submit" class="btn btn-success" [disabled]="loading" style="width: 100%;">
+        {{ loading ? 'Registering...' : 'Register' }}
+      </button>
+      
+      <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a routerLink="/login">Login here</a>
+      </p>
+    </form>
+  </div>
+</div>

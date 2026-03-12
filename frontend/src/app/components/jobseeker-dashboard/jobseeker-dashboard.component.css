@@ -1,0 +1,85 @@
+.dashboard-container {
+  padding: 40px 0;
+}
+
+.dashboard-header {
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px;
+}
+
+.stat-card h3 {
+  font-size: 36px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  color: #333;
+}
+
+.application-item, .job-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.application-item:last-child, .job-item:last-child {
+  border-bottom: none;
+}
+
+.application-header, .job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.application-title, .job-title {
+  font-weight: 500;
+  color: #007bff;
+  margin-bottom: 5px;
+}
+
+.company-name {
+  color: #666;
+  font-size: 14px;
+}
+
+.application-meta, .job-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}

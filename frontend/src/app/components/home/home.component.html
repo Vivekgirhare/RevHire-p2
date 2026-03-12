@@ -1,0 +1,67 @@
+<div class="hero">
+  <div class="container">
+    <h1>Find Your Dream Job Today</h1>
+    <p>Connect with top employers and discover opportunities that match your skills</p>
+    <div class="hero-buttons">
+      <a routerLink="/jobs" class="btn btn-primary">Browse Jobs</a>
+      @if (!authService.isLoggedIn()) {
+        <a routerLink="/register/jobseeker" class="btn btn-success">Get Started</a>
+      }
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <div class="container">
+    <h2>Why Choose RevHire?</h2>
+    <div class="feature-grid">
+      <div class="feature-card card">
+        <h3>Easy Job Search</h3>
+        <p>Search and filter thousands of jobs by location, experience, and job type</p>
+      </div>
+      <div class="feature-card card">
+        <h3>One-Click Apply</h3>
+        <p>Apply to jobs quickly with your saved resume and cover letter</p>
+      </div>
+      <div class="feature-card card">
+        <h3>Track Applications</h3>
+        <p>Monitor your application status and get real-time notifications</p>
+      </div>
+      <div class="feature-card card">
+        <h3>Build Your Resume</h3>
+        <p>Create a professional resume with our easy-to-use builder</p>
+      </div>
+      <div class="feature-card card">
+        <h3>Save Favorites</h3>
+        <p>Bookmark jobs you're interested in and apply later</p>
+      </div>
+      <div class="feature-card card">
+        <h3>For Employers</h3>
+        <p>Post jobs, manage applications, and find the perfect candidates</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>1000+</h3>
+        <p>Active Jobs</p>
+      </div>
+      <div class="stat-item">
+        <h3>500+</h3>
+        <p>Companies</p>
+      </div>
+      <div class="stat-item">
+        <h3>5000+</h3>
+        <p>Job Seekers</p>
+      </div>
+      <div class="stat-item">
+        <h3>2000+</h3>
+        <p>Successful Hires</p>
+      </div>
+    </div>
+  </div>
+</section>

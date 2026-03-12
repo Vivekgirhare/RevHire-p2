@@ -1,0 +1,47 @@
+<div class="login-container">
+  <div class="login-card card">
+    <h2>Login to RevHire</h2>
+    
+    @if (errorMessage) {
+      <div class="alert alert-error">{{ errorMessage }}</div>
+    }
+    
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          [(ngModel)]="credentials.email"
+          required
+          placeholder="Enter your email"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          [(ngModel)]="credentials.password"
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+      
+      <button type="submit" class="btn btn-primary" [disabled]="loading" style="width: 100%;">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+    
+    <div class="register-links">
+      <p>Don't have an account?</p>
+      <a routerLink="/register/jobseeker" class="btn btn-success">Register as Job Seeker</a>
+      <a routerLink="/register/employer" class="btn btn-secondary">Register as Employer</a>
+    </div>
+  </div>
+</div>

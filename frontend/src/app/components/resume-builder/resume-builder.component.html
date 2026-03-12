@@ -1,0 +1,334 @@
+<div class="resume-builder-container">
+  <div class="header">
+    <h2>Resume Builder</h2>
+    <p>Create your professional resume with structured sections or upload an existing one</p>
+  </div>
+
+  @if (message) {
+    <div class="alert" [class.alert-success]="messageType === 'success'" [class.alert-error]="messageType === 'error'">
+      {{ message }}
+    </div>
+  }
+
+  <div class="tabs">
+    <button class="tab-button" [class.active]="activeTab === 'objective'" (click)="activeTab = 'objective'">
+      Objective
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'education'" (click)="activeTab = 'education'">
+      Education
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'experience'" (click)="activeTab = 'experience'">
+      Experience
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'skills'" (click)="activeTab = 'skills'">
+      Skills
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'certifications'" (click)="activeTab = 'certifications'">
+      Certifications
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'upload'" (click)="activeTab = 'upload'">
+      Upload Resume
+    </button>
+  </div>
+
+  <div class="tab-content">
+    @if (activeTab === 'objective') {
+      <div class="section">
+        <h3>Career Objective</h3>
+        <textarea 
+          [(ngModel)]="objective" 
+          placeholder="Write your career objective here..."
+          rows="6"
+          class="form-control"></textarea>
+        <button (click)="saveObjective()" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Saving...' : 'Save Objective' }}
+        </button>
+      </div>
+    }
+
+    @if (activeTab === 'education') {
+      <div class="section">
+        <h3>Education</h3>
+        
+        <div class="form-group">
+          <label>Institution *</label>
+          <input type="text" [(ngModel)]="educationForm.institution" class="form-control" placeholder="University/College name">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Degree *</label>
+            <input type="text" [(ngModel)]="educationForm.degree" class="form-control" placeholder="e.g., Bachelor of Science">
+          </div>
+          <div class="form-group">
+            <label>Field of Study</label>
+            <input type="text" [(ngModel)]="educationForm.fieldOfStudy" class="form-control" placeholder="e.g., Computer Science">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" [(ngModel)]="educationForm.startDate" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="date" [(ngModel)]="educationForm.endDate" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>GPA</label>
+            <input type="number" step="0.01" [(ngModel)]="educationForm.gpa" class="form-control" placeholder="e.g., 3.8">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="educationForm.description" class="form-control" rows="3" placeholder="Additional details..."></textarea>
+        </div>
+        
+        <button (click)="addEducation()" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Adding...' : 'Add Education' }}
+        </button>
+        
+        @if (educationList.length > 0) {
+          <div class="items-list">
+            <h4>Your Education</h4>
+            @for (edu of educationList; track edu.id) {
+              <div class="item-card">
+                <div class="item-header">
+                  <h5>{{ edu.degree }} @if (edu.fieldOfStudy) { - {{ edu.fieldOfStudy }} }</h5>
+                  <button (click)="deleteEducation(edu.id!)" class="btn-delete">Delete</button>
+                </div>
+                <p><strong>{{ edu.institution }}</strong></p>
+                @if (edu.startDate || edu.endDate) {
+                  <p class="date-range">{{ edu.startDate }} - {{ edu.endDate }}</p>
+                }
+                @if (edu.gpa) {
+                  <p>GPA: {{ edu.gpa }}</p>
+                }
+                @if (edu.description) {
+                  <p>{{ edu.description }}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'experience') {
+      <div class="section">
+        <h3>Work Experience</h3>
+        
+        <div class="form-group">
+          <label>Company *</label>
+          <input type="text" [(ngModel)]="experienceForm.company" class="form-control" placeholder="Company name">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Position *</label>
+            <input type="text" [(ngModel)]="experienceForm.position" class="form-control" placeholder="Job title">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" [(ngModel)]="experienceForm.location" class="form-control" placeholder="City, Country">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" [(ngModel)]="experienceForm.startDate" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="date" [(ngModel)]="experienceForm.endDate" [disabled]="!!experienceForm.currentlyWorking" class="form-control">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="experienceForm.currentlyWorking">
+            Currently working here
+          </label>
+        </div>
+        
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="experienceForm.description" class="form-control" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea>
+        </div>
+        
+        <button (click)="addExperience()" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Adding...' : 'Add Experience' }}
+        </button>
+        
+        @if (experienceList.length > 0) {
+          <div class="items-list">
+            <h4>Your Experience</h4>
+            @for (exp of experienceList; track exp.id) {
+              <div class="item-card">
+                <div class="item-header">
+                  <h5>{{ exp.position }} at {{ exp.company }}</h5>
+                  <button (click)="deleteExperience(exp.id!)" class="btn-delete">Delete</button>
+                </div>
+                @if (exp.location) {
+                  <p>{{ exp.location }}</p>
+                }
+                <p class="date-range">
+                  {{ exp.startDate }} - {{ exp.currentlyWorking ? 'Present' : exp.endDate }}
+                </p>
+                @if (exp.description) {
+                  <p>{{ exp.description }}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'skills') {
+      <div class="section">
+        <h3>Skills</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Skill Name *</label>
+            <input type="text" [(ngModel)]="skillForm.skillName" class="form-control" placeholder="e.g., Java, Python, Project Management">
+          </div>
+          <div class="form-group">
+            <label>Proficiency Level</label>
+            <select [(ngModel)]="skillForm.proficiencyLevel" class="form-control">
+              <option value="BEGINNER">Beginner</option>
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="ADVANCED">Advanced</option>
+              <option value="EXPERT">Expert</option>
+            </select>
+          </div>
+        </div>
+        
+        <button (click)="addSkill()" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Adding...' : 'Add Skill' }}
+        </button>
+        
+        @if (skillsList.length > 0) {
+          <div class="items-list">
+            <h4>Your Skills</h4>
+            <div class="skills-grid">
+              @for (skill of skillsList; track skill.id) {
+                <div class="skill-badge">
+                  <span>{{ skill.skillName }} ({{ skill.proficiencyLevel }})</span>
+                  <button (click)="deleteSkill(skill.id!)" class="btn-delete-small">×</button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'certifications') {
+      <div class="section">
+        <h3>Certifications</h3>
+        
+        <div class="form-group">
+          <label>Certification Name *</label>
+          <input type="text" [(ngModel)]="certificationForm.certificationName" class="form-control" placeholder="e.g., AWS Certified Solutions Architect">
+        </div>
+        
+        <div class="form-group">
+          <label>Issuing Organization *</label>
+          <input type="text" [(ngModel)]="certificationForm.issuingOrganization" class="form-control" placeholder="e.g., Amazon Web Services">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Issue Date</label>
+            <input type="date" [(ngModel)]="certificationForm.issueDate" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="date" [(ngModel)]="certificationForm.expiryDate" class="form-control">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Credential ID</label>
+            <input type="text" [(ngModel)]="certificationForm.credentialId" class="form-control" placeholder="Certificate ID">
+          </div>
+          <div class="form-group">
+            <label>Credential URL</label>
+            <input type="url" [(ngModel)]="certificationForm.credentialUrl" class="form-control" placeholder="https://...">
+          </div>
+        </div>
+        
+        <button (click)="addCertification()" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Adding...' : 'Add Certification' }}
+        </button>
+        
+        @if (certificationsList.length > 0) {
+          <div class="items-list">
+            <h4>Your Certifications</h4>
+            @for (cert of certificationsList; track cert.id) {
+              <div class="item-card">
+                <div class="item-header">
+                  <h5>{{ cert.certificationName }}</h5>
+                  <button (click)="deleteCertification(cert.id!)" class="btn-delete">Delete</button>
+                </div>
+                <p><strong>{{ cert.issuingOrganization }}</strong></p>
+                @if (cert.issueDate) {
+                  <p class="date-range">
+                    Issued: {{ cert.issueDate }}
+                    @if (cert.expiryDate) { - Expires: {{ cert.expiryDate }} }
+                  </p>
+                }
+                @if (cert.credentialId) {
+                  <p>ID: {{ cert.credentialId }}</p>
+                }
+                @if (cert.credentialUrl) {
+                  <p><a [href]="cert.credentialUrl" target="_blank">View Credential</a></p>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'upload') {
+      <div class="section">
+        <h3>Upload Resume</h3>
+        <p>Upload your existing resume in PDF or DOCX format (max 2MB)</p>
+        
+        @if (resume?.uploadedResumeFileName) {
+          <div class="current-resume">
+            <p><strong>Current uploaded resume:</strong> {{ resume!.uploadedResumeFileName }}</p>
+          </div>
+        }
+        
+        <div class="upload-area">
+          <input 
+            type="file" 
+            id="resumeFile" 
+            (change)="onFileSelected($event)" 
+            accept=".pdf,.docx"
+            class="file-input">
+          
+          @if (selectedFile) {
+            <p class="selected-file">Selected: {{ selectedFile.name }}</p>
+          }
+          
+          @if (uploadError) {
+            <p class="error-message">{{ uploadError }}</p>
+          }
+          
+          <button (click)="uploadResumeFile()" [disabled]="!selectedFile || loading" class="btn btn-primary">
+            {{ loading ? 'Uploading...' : 'Upload Resume' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

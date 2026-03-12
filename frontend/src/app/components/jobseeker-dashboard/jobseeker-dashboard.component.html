@@ -1,0 +1,107 @@
+<div class="dashboard-container">
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>Job Seeker Dashboard</h1>
+      <p>Welcome back! Here's your job search overview</p>
+    </div>
+    
+    <div class="dashboard-grid">
+      <div class="stat-card card">
+        <h3>{{ applications.length }}</h3>
+        <p>Recent Applications</p>
+      </div>
+      <div class="stat-card card">
+        <h3>{{ savedJobs.length }}</h3>
+        <p>Saved Jobs</p>
+      </div>
+      <div class="stat-card card">
+        <h3>{{ getShortlistedCount() }}</h3>
+        <p>Shortlisted</p>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-header">
+        <h2>Recent Applications</h2>
+        <a routerLink="/jobseeker/applications" class="btn btn-primary">View All</a>
+      </div>
+      
+      <div class="card">
+        @if (applications.length === 0) {
+          <div class="empty-state">
+            <p>You haven't applied to any jobs yet</p>
+            <a routerLink="/jobs" class="btn btn-primary">Browse Jobs</a>
+          </div>
+        } @else {
+          @for (app of applications; track app.id) {
+            <div class="application-item">
+              <div class="application-header">
+                <div>
+                  <div class="application-title">{{ app.jobTitle }}</div>
+                  <div class="company-name">{{ app.companyName }}</div>
+                </div>
+                <span [class]="'badge ' + getStatusClass(app.status)">{{ formatStatus(app.status) }}</span>
+              </div>
+              <div class="application-meta">
+                <span>Applied: {{ app.appliedAt | date }}</span>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-header">
+        <h2>Saved Jobs</h2>
+        <a routerLink="/jobseeker/saved-jobs" class="btn btn-primary">View All</a>
+      </div>
+      
+      <div class="card">
+        @if (savedJobs.length === 0) {
+          <div class="empty-state">
+            <p>You haven't saved any jobs yet</p>
+            <a routerLink="/jobs" class="btn btn-primary">Browse Jobs</a>
+          </div>
+        } @else {
+          @for (job of savedJobs; track job.id) {
+            <div class="job-item">
+              <div class="job-header">
+                <div>
+                  <div class="job-title">{{ job.title }}</div>
+                  <div class="company-name">{{ job.companyName }}</div>
+                </div>
+              </div>
+              <div class="job-meta">
+                <span>{{ job.location }}</span>
+                <span>{{ formatJobType(job.jobType) }}</span>
+                <span>{{ job.salaryRange }}</span>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+      </div>
+      
+      <div class="dashboard-grid">
+        <a routerLink="/jobseeker/resume" class="card" style="text-decoration: none; color: inherit;">
+          <h3>📝 Update Resume</h3>
+          <p>Keep your resume up to date</p>
+        </a>
+        <a routerLink="/jobs" class="card" style="text-decoration: none; color: inherit;">
+          <h3>🔍 Search Jobs</h3>
+          <p>Find your next opportunity</p>
+        </a>
+        <a routerLink="/jobseeker/applications" class="card" style="text-decoration: none; color: inherit;">
+          <h3>📋 My Applications</h3>
+          <p>Track your applications</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
